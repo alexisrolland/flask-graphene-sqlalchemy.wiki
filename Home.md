@@ -22,6 +22,6 @@ We will create the database using SQLAlchemy and according to the data model bel
 - **Planet**: List of planets appearing in Star Wars movies
 - **People**: List of people appearing in Star Wars movies
 
-Note there is a **relationship **between planets and peoples as one planet is the homeworld of one person in the people table. It is a "one to many" relationship (one planet, many people).
+Note there is a **relationship** between planets and peoples as one planet is the homeworld of one person in the people table. It is a "one to many" relationship (one planet, many people).
 
 ![Data model](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/data_model.png)
