@@ -9,7 +9,7 @@ The objective of this tutorial is to describe step by step how to create a Graph
 * Python Graphene package
 
 The end result follow the logical architecture schema below.
-
-(in progress)
+![Architecture](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/architecture.png)
  
 ## Database
+![Data model](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/data_model.png)
