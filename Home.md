@@ -18,10 +18,10 @@ $ pip3 install -r requirements.txt
 ```
 
 ## Create the database
-We will create the database using SQLAlchemy and according to the data model below. This database will contain some Starwars data in 2 different tables:
-- **Planet**: List of planets appearing in Starwars movies
-- **People**: List of people appearing in Starwars movies
+We will create the database using SQLAlchemy and according to the data model below. This database will contain some Star Wars data stored in 2 different tables (source: [The Star Wars API](https://swapi.co/)):
+- **Planet**: List of planets appearing in Star Wars movies
+- **People**: List of people appearing in Star Wars movies
 
-Note there is a relationship between planets and peoples as one planet is the homeworld of one person in the people table. It is a "one to many" relationship (one planet has many people).
+Note there is a **relationship **between planets and peoples as one planet is the homeworld of one person in the people table. It is a "one to many" relationship (one planet, many people).
 
 ![Data model](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/data_model.png)
