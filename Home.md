@@ -18,7 +18,7 @@ $ pip3 install -r requirements.txt
 
 The following Python packages will be installed:
 * [flask](http://flask.pocoo.org) (version?)
-* [flask-sqlalchemy(http://flask-sqlalchemy.pocoo.org) (version?)
+* [flask-sqlalchemy](http://flask-sqlalchemy.pocoo.org) (version?)
 * [graphene](http://graphene-python.org) (version?)
 * [sqlalchemy](https://www.sqlalchemy.org) (version?)
 
