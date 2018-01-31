@@ -1,4 +1,9 @@
 # Flask Graphene SQLAlchemy Tutorial
+* [Introduction](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#introduction)
+* [Workstation set-up](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#workstation-set-up)
+* [Create the database](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-the-database)
+
+## Introduction
 Welcome to this tutorial. Its objective is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
 * [Flask](http://flask.pocoo.org/)
 * [Flask-SQLAlchemy](http://flask-sqlalchemy.pocoo.org/)
