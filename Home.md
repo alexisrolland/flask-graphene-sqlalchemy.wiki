@@ -1,10 +1,15 @@
 # Flask Graphene SQLAlchemy Tutorial
 * [Introduction](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#introduction)
 * [Workstation set-up](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#workstation-set-up)
-* [Create the database](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-the-database)
+* [Create database](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-database)
   * [database.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#databasepy)
   * [model_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#model_peoplepy)
   * [model_planet.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#model_planetpy)
+  * [setup.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#setuppy)
+* [Create GraphQL schemas](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-graphql-schemas)
+  * [schema_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_peoplepy)
+  * [schema_planet.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_planetpy)
+  * [schema.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schemapy)
 
 # Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
@@ -25,7 +30,7 @@ $ cd flask-graphene-sqlalchemy
 $ pip3 install -r requirements.txt
 ```
 
-# Create the database
+# Create database
 The database will contain some Planet and People data from Star Wars, stored in 2 different tables (data source: [The Star Wars API](https://swapi.co/)):
 - **Planet**: List of planets appearing in Star Wars movies
 - **People**: List of people appearing in Star Wars movies
@@ -160,3 +165,11 @@ if __name__ == '__main__':
             database.db_session.add(planet)
         database.db_session.commit()
 ```
+
+# Create GraphQL schemas
+
+### schema_people.py
+
+### schema_planet.py
+
+### schema.py
