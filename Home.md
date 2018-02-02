@@ -4,7 +4,7 @@
 * [Create the database](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-the-database)
 
 ## Introduction
-Welcome to this tutorial. Its objective is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
+The objective of this tutorial is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
 * [Flask](http://flask.pocoo.org/)
 * [Flask-SQLAlchemy](http://flask-sqlalchemy.pocoo.org/)
 * [Graphene](http://graphene-python.org/)
