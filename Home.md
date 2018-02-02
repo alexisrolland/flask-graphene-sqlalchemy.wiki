@@ -7,8 +7,8 @@
 The objective of this tutorial is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
 * [Flask](http://flask.pocoo.org/)
 * [Flask-SQLAlchemy](http://flask-sqlalchemy.pocoo.org/)
-* [Graphene](http://graphene-python.org/)
 * [SQLAlchemy](https://www.sqlalchemy.org/)
+* [Graphene](http://graphene-python.org/)
 
 The API will expose data coming from an SQLite database stored locally on your machine and the end result will follow the logical architecture described in the schema below.
 
