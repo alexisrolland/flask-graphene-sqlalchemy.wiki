@@ -2,6 +2,9 @@
 * [Introduction](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#introduction)
 * [Workstation set-up](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#workstation-set-up)
 * [Create the database](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-the-database)
+  * [database.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#databasepy)
+  * [model_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#model_peoplepy)
+  * [model_planet.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#model_planetpy)
 
 # Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
