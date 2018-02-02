@@ -60,7 +60,7 @@ Base.query = db_session.query_property()  # Used by graphql to execute queries
 
 In the database sub folder create two files named **model_people.py** and **model_planet.py** which will contain the **data model** information required by SQLAlchemy to create the tables and relationships.
 
-#### model_people.py
+### model_people.py
 ```python
 from .database import Base
 from sqlalchemy import Column, ForeignKey, Integer, String
@@ -86,7 +86,7 @@ class People(Base):
     url = Column('url', String)
 ```
 
-#### model_planet.py
+### model_planet.py
 ```python
 from .database import Base
 from sqlalchemy import Column, Integer, String
