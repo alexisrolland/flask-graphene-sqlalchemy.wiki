@@ -21,8 +21,8 @@ The API will expose data coming from an SQLite database stored locally on your m
 
 ![Architecture](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/architecture.png)
 
-* The **example** folder contains the files used by Flask to start the API and the **schema** files used by Graphene to define GraphQL queries and mutations. It also contains the database sub folder.
-* The **database** sub folder contains files used to create and interact with the SQLite database. It contains in particular one **model** file per database table which are mapping the corresponding tables to their SQLAlchemy classes.
+* The `example` folder contains the files used by Flask to start the API and the **schema** files used by Graphene to define GraphQL queries and mutations. It also contains the `database` sub folder.
+* The `database` sub folder contains files used to create and interact with the SQLite database. It contains in particular one **model** file per database table which are mapping the corresponding tables to their SQLAlchemy classes.
 
 # Project set-up
 Open a terminal window to create your Python virtual environment. Keep the environment name short for convenience. I named it `gql` in the example below.
@@ -56,11 +56,11 @@ The database will contain some Planet and People data from Star Wars stored in 2
 - **Planet**: List of planets appearing in Star Wars movies
 - **People**: List of people appearing in Star Wars movies
 
-Note there is a **relationship** between planets and people as one planet is the homeworld of one or several persons in the people table. It is a "one-to-many" relationship (one planet, many people). The **homeworld** column in the people table will be used as a foreign key of the planet table and as such will contain the planet **id**.
+Note there is a **relationship** between planets and people as one planet is the homeworld of one or several persons in the people table. It is a **"one-to-many"** relationship (one planet, many people). The **homeworld** column in the people table will be used as a foreign key of the planet table and as such it will contain the planet **id**.
 
 ![Data model](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/data_model.png)
 
-In the **database** sub folder create a file named **base.py**. This file will be used by SQLALchemy to perform the following:
+In the `database` sub folder create a file named `base.py`. This file will be used by SQLALchemy to perform the following:
 * Define the [database engine](http://docs.sqlalchemy.org/en/latest/core/engines.html) used to generate and interact with the SQLite file **database.db**.
 * Create the [Base class](http://docs.sqlalchemy.org/en/latest/orm/extensions/declarative/api.html) used to produce database tables and map them to their respective SQLAlchemy class.
 * Manage the database [sessions](http://docs.sqlalchemy.org/en/latest/orm/session.html) in order to execute queries against the database.
@@ -87,7 +87,7 @@ db_session = scoped_session(sessionmaker(bind=engine, expire_on_commit=False))
 Base.query = db_session.query_property()  # Used by graphql to execute queries
 ```
 
-In the **database** sub folder create two files named **model_people.py** and **model_planet.py** which will contain the **data model** information required by SQLAlchemy to create the tables and relationships.
+In the `database` sub folder create two files named `model_people.py` and `model_planet.py` which will contain the **data model** information required by SQLAlchemy to create the tables and relationships.
 
 ### model_people.py
 ```python
@@ -144,15 +144,15 @@ class ModelPlanet(Base):
     peoples = relationship('People', backref='planet')
 ```
 
-The next file **setup.py** will be used to create the database file **database.db** and load data into it. Data is available in the project repository in the shape of JSON files:
+The next file `setup.py` will be used to create the database file `database.db` and load data into it. Data is available in the project repository in the shape of JSON files:
 * [people.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/people.json)
 * [planet.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/planet.json)
 
-In the **database** folder create another **data** sub folder and place the files in it. Your path should be something like:
+In the `database` folder create another `data` sub folder and place the files in it. Your path should be something like:
 * example/database/data/people.json
 * example/database/data/planet.json
 
-Copy the following code and create the **setup.py** file in the **database** folder.
+Copy the following code and create the `setup.py` file in the `database` folder.
 
 ### setup.py
 ```python
@@ -192,7 +192,7 @@ if __name__ == '__main__':
         base.db_session.commit()
 ```
 
-Execute **setup.py**. You should see a new file **database.db** appearing in the **database** folder.
+Execute `setup.py`. You should see a new file `database.db` appearing in the `database` folder.
 
 ```shell
 $ python3 setup.py
@@ -202,7 +202,7 @@ $ python3 setup.py
 ```
 
 # Create GraphQL queries
-The database has been created and contains our data. We can start to create the API. Change directory to the **example** folder and create two files named **schema_people.py** and **schema_planet.py**. These two files use the Graphene-SQLAlchemy package to map our ModelPeople and ModelPlanet classes to Graphene schema objects. This allows us to reuse SQLAlchemy classes definition instead of redefining Graphene schemas manually.
+The database has been created and contains our data. We can start to create the API. Change directory to the `example` folder and create two files named `schema_people.py` and `schema_planet.py`. These two files use the Graphene-SQLAlchemy package to map our `ModelPeople` and `ModelPlanet` classes to Graphene schema objects. This allows us to reuse SQLAlchemy classes definition instead of redefining Graphene schemas manually.
 
 ### schema_people.py
 ```python
@@ -234,8 +234,29 @@ class Planet(SQLAlchemyObjectType):
         interfaces = (graphene.relay.Node,)
 ```
 
+The file `schema.py` is used to declare the different objects on which the API can perform queries. It will contain 4 Objects for the moment:
+* `people`: to perform a query that returns a single person
+* `peopleList`: to perform a query that returns a list of persons
+* `planet`: to perform a query that returns a single planet
+* `planetList`: to perform a query that returns a list of planets
 
 ### schema.py
 ```python
+from graphene_sqlalchemy import SQLAlchemyConnectionField
+import graphene
+import schema_people
+import schema_planet
 
+
+class Query(graphene.ObjectType):
+    """Query objects for GraphQL API."""
+
+    node = graphene.relay.Node.Field()
+    people = graphene.relay.Node.Field(schema_people.People)
+    peopleList = SQLAlchemyConnectionField(schema_people.People)
+    planet = graphene.relay.Node.Field(schema_planet.Planet)
+    planetList = SQLAlchemyConnectionField(schema_planet.Planet)
+
+
+schema = graphene.Schema(query=Query)
 ```
