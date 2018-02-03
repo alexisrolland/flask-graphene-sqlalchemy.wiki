@@ -22,7 +22,7 @@ The API will expose data coming from an SQLite database stored locally on your m
 ![Architecture](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/architecture.png)
 
 * The **example** folder contains the files used by Flask to start the API and the **schema** files used by Graphene to define GraphQL queries and mutations. It also contains the database sub folder.
-* The **database** sub folder contains files used to create and interact with the SQLite database. It contains in particular one **model** file per database table which are mapped to SQLAlchemy classes.
+* The **database** sub folder contains files used to create and interact with the SQLite database. It contains in particular one **model** file per database table which are mapping the corresponding table to SQLAlchemy classes.
 
 # Project set-up
 Open a terminal to create your Python virtual environment. Keep the environment name short for convenience. I named it `gql` in the example below.
@@ -60,9 +60,9 @@ Note there is a **relationship** between planets and people as one planet is the
 
 ![Data model](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/data_model.png)
 
-In the database sub folder create a file named **database.py**. This file will be used by SQLALchemy to:
+In the database sub folder create a file named **database.py**. This file will be used by SQLALchemy to perform the following:
 * Define the [database engine](http://docs.sqlalchemy.org/en/latest/core/engines.html) used to generate and interact with the SQLite file **database.db**.
-* Create the [Base class](http://docs.sqlalchemy.org/en/latest/orm/extensions/declarative/api.html) used to produce database tables and map them to their respective classes and attributes.
+* Create the [Base class](http://docs.sqlalchemy.org/en/latest/orm/extensions/declarative/api.html) used to produce database tables and map them to their respective SQLAlchemy classes and attributes.
 * Manage the database [sessions](http://docs.sqlalchemy.org/en/latest/orm/session.html) in order to execute queries against the database.
 
 ### database.py
@@ -143,6 +143,16 @@ class Planet(Base):
 
     peoples = relationship('People', backref='planet')
 ```
+
+The next file **setup.py** will be used to create the database file **database.db** and load data into it. Data is available in the project repository in the shape of JSON files:
+* [people.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/people.json)
+* [planet.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/planet.json)
+
+In the **database** folder create another **data** sub folder and place the files in it. Your path should be something like:
+* example/database/data/people.json
+* example/database/data/planet.json
+
+Copy the following code and create the **setup.py** file in the **database** folder.
 
 ### setup.py
 ```python
