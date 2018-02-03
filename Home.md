@@ -22,10 +22,10 @@ The API will expose data coming from an SQLite database stored locally on your m
 ![Architecture](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/architecture.png)
 
 * The **example** folder contains the files used by Flask to start the API and the **schema** files used by Graphene to define GraphQL queries and mutations. It also contains the database sub folder.
-* The **database** sub folder contains files used to create and interact with the SQLite database. It contains in particular one **model** file per database table which are mapping the corresponding table to SQLAlchemy classes.
+* The **database** sub folder contains files used to create and interact with the SQLite database. It contains in particular one **model** file per database table which are mapping the corresponding tables to their SQLAlchemy classes.
 
 # Project set-up
-Open a terminal to create your Python virtual environment. Keep the environment name short for convenience. I named it `gql` in the example below.
+Open a terminal window to create your Python virtual environment. Keep the environment name short for convenience. I named it `gql` in the example below.
 
 ```shell
 $ sudo apt-get install python3-venv
@@ -56,13 +56,13 @@ The database will contain some Planet and People data from Star Wars stored in 2
 - **Planet**: List of planets appearing in Star Wars movies
 - **People**: List of people appearing in Star Wars movies
 
-Note there is a **relationship** between planets and people as one planet is the homeworld of one or several persons in the people table. It is a "one-to-many" relationship (one planet, many people). The **homeworld** column in the people table will be used as foreign key of the planet table and as such will contain the planet **id**.
+Note there is a **relationship** between planets and people as one planet is the homeworld of one or several persons in the people table. It is a "one-to-many" relationship (one planet, many people). The **homeworld** column in the people table will be used as a foreign key of the planet table and as such will contain the planet **id**.
 
 ![Data model](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/data_model.png)
 
-In the database sub folder create a file named **base.py**. This file will be used by SQLALchemy to perform the following:
+In the **database** sub folder create a file named **base.py**. This file will be used by SQLALchemy to perform the following:
 * Define the [database engine](http://docs.sqlalchemy.org/en/latest/core/engines.html) used to generate and interact with the SQLite file **database.db**.
-* Create the [Base class](http://docs.sqlalchemy.org/en/latest/orm/extensions/declarative/api.html) used to produce database tables and map them to their respective SQLAlchemy classes and attributes.
+* Create the [Base class](http://docs.sqlalchemy.org/en/latest/orm/extensions/declarative/api.html) used to produce database tables and map them to their respective SQLAlchemy class.
 * Manage the database [sessions](http://docs.sqlalchemy.org/en/latest/orm/session.html) in order to execute queries against the database.
 
 ### base.py
@@ -87,7 +87,7 @@ db_session = scoped_session(sessionmaker(bind=engine, expire_on_commit=False))
 Base.query = db_session.query_property()  # Used by graphql to execute queries
 ```
 
-In the database sub folder create two files named **model_people.py** and **model_planet.py** which will contain the **data model** information required by SQLAlchemy to create the tables and relationships.
+In the **database** sub folder create two files named **model_people.py** and **model_planet.py** which will contain the **data model** information required by SQLAlchemy to create the tables and relationships.
 
 ### model_people.py
 ```python
@@ -190,6 +190,15 @@ if __name__ == '__main__':
             planet = model_people.People(**record)
             base.db_session.add(planet)
         base.db_session.commit()
+```
+
+Execute **setup.py**, you should see a new file **database.db** appearing in the **database** folder.
+
+```shell
+$ python3 setup.py
+2018-02-03 15:36:37,561 - __main__ - INFO - Create database database.db
+2018-02-03 15:36:37,589 - __main__ - INFO - Insert Planet data in database
+2018-02-03 15:36:37,610 - __main__ - INFO - Insert People data in database
 ```
 
 # Create GraphQL schemas
