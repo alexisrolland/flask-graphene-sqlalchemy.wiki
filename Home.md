@@ -201,10 +201,41 @@ $ python3 setup.py
 2018-02-03 15:36:37,610 - __main__ - INFO - Insert People data in database
 ```
 
-# Create GraphQL schemas
+# Create GraphQL queries
+The database has been created and contains our data. We can start to create the API. Change directory to the **example** folder and create two files named **schema_people.py** and **schema_planet.py**. These two files use the Graphene-SQLAlchemy package to map our ModelPeople and ModelPlanet classes to Graphene schema objects. This allows us to reuse SQLAlchemy classes definition instead of redefining Graphene schemas manually.
 
 ### schema_people.py
+```python
+from graphene_sqlalchemy import SQLAlchemyObjectType
+from database.model_people import ModelPeople
+import graphene
+
+
+class People(SQLAlchemyObjectType):
+    """People."""
+
+    class Meta:
+        model = ModelPeople
+        interfaces = (graphene.relay.Node,)
+```
 
 ### schema_planet.py
+```python
+from graphene_sqlalchemy import SQLAlchemyObjectType
+from database.model_planet import ModelPlanet
+import graphene
+
+
+class Planet(SQLAlchemyObjectType):
+    """People."""
+
+    class Meta:
+        model = ModelPlanet
+        interfaces = (graphene.relay.Node,)
+```
+
 
 ### schema.py
+```python
+
+```
