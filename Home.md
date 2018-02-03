@@ -18,12 +18,12 @@ The objective of this tutorial is to describe step by step how to create a Graph
 * [SQLAlchemy](https://www.sqlalchemy.org/)
 * [Graphene](http://graphene-python.org/)
 
-The API will expose data coming from an SQLite database stored locally on your machine. The end result will follow the files architecture described in the schema below. This files architecture as been reworked compared to previous tutorials I have followed on the topic with the intention to make it more scallable. It also contains complete examples of GraphQL mutations which I was not able to find in existing tutorials:
+The API will expose data coming from an SQLite database stored locally on your machine. The end result will follow the files architecture described in the schema below. This files architecture as been reworked compared to previous tutorials I have followed on the topic with the intention to make it more scalable. It also contains complete examples of GraphQL mutations which I was not able to find in existing tutorials:
 
 ![Architecture](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/architecture.png)
 
 * The **example** folder contains the files used by Flask to start the API and the **schema** files used by Graphene to define GraphQL queries and mutations. It also contains the database sub folder.
-* The **database** sub folder contains files used to create or interact with the SQLite database. It contains in particular one **model** file per database table which are mapped to SQLAlchemy classes.
+* The **database** sub folder contains files used to create and interact with the SQLite database. It contains in particular one **model** file per database table which are mapped to SQLAlchemy classes.
 
 # Project set-up
 Open a terminal to create your Python virtual environment. Keep the environment name short for convenience. I named it `gql` in the example below.
@@ -35,6 +35,13 @@ $ source /mypath/gql/bin/activate
 ```
 
 The last command above is used to activate your virtual environment. Once activated, install the required third party Python packages. I have specifically indicated the versions I used for this tutorial.
+
+```shell
+$ pip3 install sqlalchemy==1.1.14
+$ pip3 install graphene==2.0.0
+$ pip3 install graphene-sqlalchemy==2.0.0
+$ pip3 install flask==0.11.1
+```
 
 ```shell
 $ cd flask-graphene-sqlalchemy
