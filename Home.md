@@ -227,7 +227,7 @@ import graphene
 
 
 class Planet(SQLAlchemyObjectType):
-    """People."""
+    """Planet."""
 
     class Meta:
         model = ModelPlanet
