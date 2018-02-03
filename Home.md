@@ -2,7 +2,7 @@
 * [Introduction](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#introduction)
 * [Project set-up](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#project-set-up)
 * [Create database](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-database)
-  * [database.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#databasepy)
+  * [base.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#basepy)
   * [model_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#model_peoplepy)
   * [model_planet.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#model_planetpy)
   * [setup.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#setuppy)
@@ -60,12 +60,12 @@ Note there is a **relationship** between planets and people as one planet is the
 
 ![Data model](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/data_model.png)
 
-In the database sub folder create a file named **database.py**. This file will be used by SQLALchemy to perform the following:
+In the database sub folder create a file named **base.py**. This file will be used by SQLALchemy to perform the following:
 * Define the [database engine](http://docs.sqlalchemy.org/en/latest/core/engines.html) used to generate and interact with the SQLite file **database.db**.
 * Create the [Base class](http://docs.sqlalchemy.org/en/latest/orm/extensions/declarative/api.html) used to produce database tables and map them to their respective SQLAlchemy classes and attributes.
 * Manage the database [sessions](http://docs.sqlalchemy.org/en/latest/orm/session.html) in order to execute queries against the database.
 
-### database.py
+### base.py
 ```python
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
@@ -91,7 +91,7 @@ In the database sub folder create two files named **model_people.py** and **mode
 
 ### model_people.py
 ```python
-from .database import Base
+from base import Base
 from sqlalchemy import Column, ForeignKey, Integer, String
 
 
@@ -117,7 +117,7 @@ class People(Base):
 
 ### model_planet.py
 ```python
-from .database import Base
+from base import Base
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
 
