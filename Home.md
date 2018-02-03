@@ -266,3 +266,28 @@ schema = graphene.Schema(query=Query)
 # Create Flask application
 
 ### api.py
+
+**Get list of people**
+```
+query {
+  peopleList {
+    edges {
+      node {
+        id
+        name
+	height
+        mass
+        hairColor
+        skinColor
+        eyeColor
+        birthYear
+        gender
+        homeworld
+        created
+        edited
+        url
+      }
+    }
+  }
+}
+```
