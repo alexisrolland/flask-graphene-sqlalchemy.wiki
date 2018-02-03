@@ -1,6 +1,6 @@
 # Flask Graphene SQLAlchemy Tutorial
 * [Introduction](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#introduction)
-* [Workstation set-up](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#workstation-set-up)
+* [Project set-up](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#project-set-up)
 * [Create database](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-database)
   * [database.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#databasepy)
   * [model_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#model_peoplepy)
@@ -18,17 +18,30 @@ The objective of this tutorial is to describe step by step how to create a Graph
 * [SQLAlchemy](https://www.sqlalchemy.org/)
 * [Graphene](http://graphene-python.org/)
 
-The API will expose data coming from an SQLite database stored locally on your machine. The end result will follow the logical architecture described in the schema below.
+The API will expose data coming from an SQLite database stored locally on your machine. The end result will follow the files architecture described in the schema below. This files architecture as been reworked compared to previous tutorials I have followed on the topic with the intention to make it more scallable. It also contains complete examples of GraphQL mutations which I was not able to find in existing tutorials:
 
 ![Architecture](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/architecture.png)
 
-# Workstation set-up
-Install third party Python packages mentioned by running the following commands.
+* The **example** folder contains the files used by Flask to start the API and the **schema** files used by Graphene to define GraphQL queries and mutations. It also contains the database sub folder.
+* The **database** sub folder contains files used to create or interact with the SQLite database. It contains in particular one **model** file per database table which are mapped to SQLAlchemy classes.
+
+# Project set-up
+Open a terminal to create your Python virtual environment. Keep the environment name short for convenience. I named it `gql` in the example below.
+
+```shell
+$ sudo apt-get install python3-venv
+$ python3 -m venv /mypath/gql
+$ source /mypath/gql/bin/activate
+```
+
+The last command above is used to activate your virtual environment. Once activated, install the required third party Python packages. I have specifically indicated the versions I used for this tutorial.
 
 ```shell
 $ cd flask-graphene-sqlalchemy
 $ pip3 install -r requirements.txt
 ```
+
+Create a new folder for your project, I named it "example"
 
 # Create database
 The database will contain some Planet and People data from Star Wars, stored in 2 different tables (data source: [The Star Wars API](https://swapi.co/)):
