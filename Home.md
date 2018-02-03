@@ -143,7 +143,7 @@ class ModelPlanet(Base):
     edited = Column('edited', String)
     url = Column('url', String)
 
-    peoples = relationship('People', backref='planet')
+    people_list = relationship('ModelPeople', backref='ModelPlanet')
 ```
 
 The next file `setup.py` will be used to create the database file `database.db` and load data into it. Data is available in the project repository in the shape of JSON files:
