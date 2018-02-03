@@ -40,7 +40,7 @@ $ pip3 install sqlalchemy==1.1.14
 $ pip3 install graphene==2.0.0
 $ pip3 install graphene-sqlalchemy==2.0.0
 $ pip3 install flask==0.11.1
-$ pip3 install flask_graphql==1.4.1
+$ pip3 install flask-graphql==1.4.1
 ```
 
 Create your project folders and change directory to it.
