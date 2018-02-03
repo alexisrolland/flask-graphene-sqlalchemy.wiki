@@ -10,6 +10,8 @@
   * [schema_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_peoplepy)
   * [schema_planet.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_planetpy)
   * [schema.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schemapy)
+* [Create Flask application](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-flask-application)
+  * [api.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#apipy)
 
 # Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
@@ -91,7 +93,7 @@ In the `database` sub folder create two files named `model_people.py` and `model
 
 ### model_people.py
 ```python
-from base import Base
+from .base import Base
 from sqlalchemy import Column, ForeignKey, Integer, String
 
 
@@ -117,7 +119,7 @@ class ModelPeople(Base):
 
 ### model_planet.py
 ```python
-from base import Base
+from .base import Base
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
 
@@ -148,18 +150,18 @@ The next file `setup.py` will be used to create the database file `database.db` 
 * [people.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/people.json)
 * [planet.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/planet.json)
 
-In the `database` folder create another `data` sub folder and place the files in it. Your path should be something like:
+In the `database` folder create another `data` sub folder and place the JSON files in it. Your path should be something like:
 * example/database/data/people.json
 * example/database/data/planet.json
 
-Copy the following code and create the `setup.py` file in the `database` folder.
+Copy the following code and create the `setup.py` file in the `example` folder.
 
 ### setup.py
 ```python
 from ast import literal_eval
-from model_people import ModelPeople
-from model_planet import ModelPlanet
-import base
+from database.model_people import ModelPeople
+from database.model_planet import ModelPlanet
+from database import base
 import logging
 import sys
 
@@ -176,7 +178,7 @@ if __name__ == '__main__':
     base.Base.metadata.create_all(base.engine)
 
     log.info('Insert Planet data in database')
-    with open('data/planet.json', 'r') as file:
+    with open('database/data/planet.json', 'r') as file:
         data = literal_eval(file.read())
         for record in data:
             planet = ModelPlanet(**record)
@@ -184,7 +186,7 @@ if __name__ == '__main__':
         base.db_session.commit()
 
     log.info('Insert People data in database')
-    with open('data/people.json', 'r') as file:
+    with open('database/data/people.json', 'r') as file:
         data = literal_eval(file.read())
         for record in data:
             planet = ModelPeople(**record)
@@ -234,7 +236,7 @@ class Planet(SQLAlchemyObjectType):
         interfaces = (graphene.relay.Node,)
 ```
 
-The file `schema.py` is used to declare the different objects on which the API can perform queries. It will contain 4 Objects for the moment:
+The file `schema.py` is used to declare the different objects on which the API can perform queries. It will contain 4 objects for the moment:
 * `people`: to perform a query that returns a single person
 * `peopleList`: to perform a query that returns a list of persons
 * `planet`: to perform a query that returns a single planet
@@ -260,3 +262,7 @@ class Query(graphene.ObjectType):
 
 schema = graphene.Schema(query=Query)
 ```
+
+# Create Flask application
+
+### api.py
