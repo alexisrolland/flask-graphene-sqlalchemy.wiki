@@ -43,24 +43,25 @@ $ pip3 install flask==0.11.1
 $ pip3 install flask_graphql==1.4.1
 ```
 
+Create your project folders and change directory to it.
+
 ```shell
-$ cd flask-graphene-sqlalchemy
-$ pip3 install -r requirements.txt
+$ mkdir example
+$ mkdir example/database
+$ cd example/
 ```
 
-Create a new folder for your project, I named it "example"
-
 # Create database
-The database will contain some Planet and People data from Star Wars, stored in 2 different tables (data source: [The Star Wars API](https://swapi.co/)):
+The database will contain some Planet and People data from Star Wars stored in 2 different tables (data source: [The Star Wars API](https://swapi.co/)):
 - **Planet**: List of planets appearing in Star Wars movies
 - **People**: List of people appearing in Star Wars movies
 
-Note there is a **relationship** between planets and people as one planet is the homeworld of one or several persons in the people table. It is a "one-to-many" relationship (one planet, many people). The **homeworld** column in the people table will be used as foreign key of the planet and as such will contain the planet **id**.
+Note there is a **relationship** between planets and people as one planet is the homeworld of one or several persons in the people table. It is a "one-to-many" relationship (one planet, many people). The **homeworld** column in the people table will be used as foreign key of the planet table and as such will contain the planet **id**.
 
 ![Data model](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/data_model.png)
 
-In your project folder create a sub folder named **database**. In the database sub folder create a file named **database.py**. This file will be used by SQLALchemy to:
-* Define the [database engine](http://docs.sqlalchemy.org/en/latest/core/engines.html) used to generate and interact with the SQLite file named **database.db**.
+In the database sub folder create a file named **database.py**. This file will be used by SQLALchemy to:
+* Define the [database engine](http://docs.sqlalchemy.org/en/latest/core/engines.html) used to generate and interact with the SQLite file **database.db**.
 * Create the [Base class](http://docs.sqlalchemy.org/en/latest/orm/extensions/declarative/api.html) used to produce database tables and map them to their respective classes and attributes.
 * Manage the database [sessions](http://docs.sqlalchemy.org/en/latest/orm/session.html) in order to execute queries against the database.
 
