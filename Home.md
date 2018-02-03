@@ -291,3 +291,24 @@ query {
   }
 }
 ```
+
+**Get one person**
+```
+query {
+  people (id: "UGVvcGxlOjE=") {
+    id
+    name
+    height
+    mass
+    hairColor
+    skinColor
+    eyeColor
+    birthYear
+    gender
+    homeworld
+    created
+    edited
+    url
+  }
+}
+```
