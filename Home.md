@@ -95,7 +95,7 @@ from base import Base
 from sqlalchemy import Column, ForeignKey, Integer, String
 
 
-class People(Base):
+class ModelPeople(Base):
     """People model."""
 
     __tablename__ = 'people'
@@ -122,7 +122,7 @@ from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
 
 
-class Planet(Base):
+class ModelPlanet(Base):
     """Planet model."""
 
     __tablename__ = 'planet'
@@ -157,9 +157,9 @@ Copy the following code and create the **setup.py** file in the **database** fol
 ### setup.py
 ```python
 from ast import literal_eval
+from model_people import ModelPeople
+from model_planet import ModelPlanet
 import base
-import model_people
-import model_planet
 import logging
 import sys
 
@@ -179,7 +179,7 @@ if __name__ == '__main__':
     with open('data/planet.json', 'r') as file:
         data = literal_eval(file.read())
         for record in data:
-            planet = model_planet.Planet(**record)
+            planet = ModelPlanet(**record)
             base.db_session.add(planet)
         base.db_session.commit()
 
@@ -187,15 +187,16 @@ if __name__ == '__main__':
     with open('data/people.json', 'r') as file:
         data = literal_eval(file.read())
         for record in data:
-            planet = model_people.People(**record)
+            planet = ModelPeople(**record)
             base.db_session.add(planet)
         base.db_session.commit()
 ```
 
-Execute **setup.py**, you should see a new file **database.db** appearing in the **database** folder.
+Execute **setup.py**. You should see a new file **database.db** appearing in the **database** folder.
 
 ```shell
 $ python3 setup.py
+
 2018-02-03 15:36:37,561 - __main__ - INFO - Create database database.db
 2018-02-03 15:36:37,589 - __main__ - INFO - Insert Planet data in database
 2018-02-03 15:36:37,610 - __main__ - INFO - Insert People data in database
