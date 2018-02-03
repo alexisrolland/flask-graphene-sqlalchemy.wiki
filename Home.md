@@ -6,7 +6,7 @@
   * [model_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#model_peoplepy)
   * [model_planet.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#model_planetpy)
   * [setup.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#setuppy)
-* [Create GraphQL schemas](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-graphql-schemas)
+* [Create GraphQL queries](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-graphql-queries)
   * [schema_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_peoplepy)
   * [schema_planet.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_planetpy)
   * [schema.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schemapy)
