@@ -17,7 +17,7 @@ The objective of this tutorial is to describe step by step how to create a Graph
 * [Graphene](http://graphene-python.org/)
 * [Flask](http://flask.pocoo.org/)
 
-The API will expose data coming from an SQLite database stored locally on your machine. The end result will follow the files architecture described in the schema below. This files architecture as been reworked compared to previous tutorials I have followed on the topic with the intention to make it more scalable. It also contains complete examples of GraphQL mutations which I was not able to find in existing tutorials:
+The API will expose data coming from an SQLite database stored locally on your machine. The end result will follow the files architecture described in the schema below. This files architecture has been reworked compared to previous tutorials I have followed on the topic with the intention to make it more scalable. It also contains complete examples of GraphQL mutations which I was not able to find in existing tutorials:
 
 ![Architecture](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/architecture.png)
 
@@ -196,7 +196,6 @@ Execute **setup.py**. You should see a new file **database.db** appearing in the
 
 ```shell
 $ python3 setup.py
-
 2018-02-03 15:36:37,561 - __main__ - INFO - Create database database.db
 2018-02-03 15:36:37,589 - __main__ - INFO - Insert Planet data in database
 2018-02-03 15:36:37,610 - __main__ - INFO - Insert People data in database
