@@ -13,10 +13,9 @@
 
 # Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
-* [Flask](http://flask.pocoo.org/)
-* [Flask-SQLAlchemy](http://flask-sqlalchemy.pocoo.org/)
 * [SQLAlchemy](https://www.sqlalchemy.org/)
 * [Graphene](http://graphene-python.org/)
+* [Flask](http://flask.pocoo.org/)
 
 The API will expose data coming from an SQLite database stored locally on your machine. The end result will follow the files architecture described in the schema below. This files architecture as been reworked compared to previous tutorials I have followed on the topic with the intention to make it more scalable. It also contains complete examples of GraphQL mutations which I was not able to find in existing tutorials:
 
@@ -41,6 +40,7 @@ $ pip3 install sqlalchemy==1.1.14
 $ pip3 install graphene==2.0.0
 $ pip3 install graphene-sqlalchemy==2.0.0
 $ pip3 install flask==0.11.1
+$ pip3 install flask_graphql==1.4.1
 ```
 
 ```shell
