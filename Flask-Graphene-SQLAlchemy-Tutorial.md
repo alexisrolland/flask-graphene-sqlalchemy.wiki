@@ -253,7 +253,7 @@ schema = graphene.Schema(query=Query)
 ```
 
 # Create Flask application
-In the `example` folder create a file `api.py` with the following code. This file is the main entry point of our application.
+In the `example` folder create a file `api.py` with the following code. This file is the main entry point of our application. It creates the Flask application, specifies the URL of our API amd terminates database sessions after each http requests.
 
 ### api.py
 ```python
