@@ -275,7 +275,7 @@ query {
       node {
         id
         name
-	height
+        height
         mass
         hairColor
         skinColor
