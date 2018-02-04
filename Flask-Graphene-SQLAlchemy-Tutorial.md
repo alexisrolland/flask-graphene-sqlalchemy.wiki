@@ -183,6 +183,8 @@ if __name__ == '__main__':
         base.db_session.commit()
 ```
 
+**Remark:** It is important to import `ModelPeople` before `ModelPlanet` because the relationship between the two classes has been defined in the `ModelPlanet` class. This means SQLAlchemy requires `ModelPeople` to be created first in order to be able to create `ModelPlanet`.
+
 Execute `setup.py`. You should see a new file `database.db` appearing in the `database` folder.
 
 ```shell
