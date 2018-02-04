@@ -134,7 +134,7 @@ class ModelPlanet(Base):
     peopleList = relationship(ModelPeople, backref='planet')
 ```
 
-**Remark:** The import of the child class `ModelPeople` is required in the file `model_planet` in order to properly create the relationship between `ModelPeople` and `ModelPlanet`. This is in particular necessary for Graphene to be able to retrieve people when querying on planets and vice versa.
+**Remark:** The import of the class `ModelPeople` is required in the file `model_planet` in order to properly create the relationship between `ModelPeople` and `ModelPlanet`. This is in particular necessary for Graphene to be able to retrieve people when querying on planets and vice versa.
 
 The next file `setup.py` will be used to create the database file `database.db` and load data into it. Data is available in the project repository in the shape of JSON files:
 * [people.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/people.json)
