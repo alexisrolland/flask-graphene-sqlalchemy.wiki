@@ -296,12 +296,12 @@ Start your api by typing the following command in a terminal window.
 python3 api.py
 ```
 
-### Queries
-Open your browser and go to your API iGraphQL interface: `http://127.0.0.1:5000/graphql`
-See example of queries below.
+### Queries examples
+Open your browser and navigate to your API iGraphQL interface: `http://127.0.0.1:5000/graphql`
 
 **Get list of people**
-This query returns a list of people and their **planet**.
+
+This query returns a list of **people** and their **planet**.
 ```
 query {
   peopleList {
@@ -341,36 +341,41 @@ query {
 ```
 
 **Get one planet**
-This query returns one planet and its **people**.
+
+This query returns one **planet** and its **people**.
 ```
 query {
-  people (id: "UGVvcGxlOjE=") {
+  planet (id: "UGxhbmV0OjE="){
     id
     name
-    height
-    mass
-    hairColor
-    skinColor
-    eyeColor
-    birthYear
-    gender
-    homeworld
+    rotationPeriod
+    diameter
+    climate
+    gravity
+    terrain
+    surfaceWater
+    population
     created
     edited
     url
-    planet {
-      id
-      name
-      rotationPeriod
-      diameter
-      climate
-      gravity
-      terrain
-      surfaceWater
-      population
-      created
-      edited
-      url
+    peopleList {
+      edges {
+        node {
+          id
+          name
+          height
+          mass
+          hairColor
+          skinColor
+          eyeColor
+          birthYear
+          gender
+          homeworld
+          created
+          edited
+          url
+        }
+      }
     }
   }
 }
