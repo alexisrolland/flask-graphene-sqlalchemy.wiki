@@ -136,7 +136,7 @@ class ModelPlanet(Base):
 
 **Remark:** The import of the class `ModelPeople` is required in the file `model_planet` in order to properly create the relationship between `ModelPeople` and `ModelPlanet`. This is in particular necessary for Graphene to be able to retrieve people when querying on planets and vice versa.
 
-The next file `setup.py` will be used to create the database file `database.db` and load data into it. Data is available in the project repository in the shape of JSON files:
+The next file `setup.py` will be used to create the database `database.db` and load data into it. Data is available in the project repository in the shape of JSON files:
 * [people.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/people.json)
 * [planet.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/planet.json)
 
@@ -226,7 +226,7 @@ class Planet(SQLAlchemyObjectType):
         interfaces = (graphene.relay.Node,)
 ```
 
-The file `schema.py` is used to declare the different objects on which the API can perform queries. It will contain 4 objects for the moment:
+In the `example` folder create a file named `schema.py`. It is used to declare the different objects on which the API can perform queries. It will contain 4 objects for the moment:
 * `people`: to perform a query that returns a single person
 * `peopleList`: to perform a query that returns a list of persons
 * `planet`: to perform a query that returns a single planet
