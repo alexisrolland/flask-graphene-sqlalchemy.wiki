@@ -89,7 +89,7 @@ db_session = scoped_session(sessionmaker(bind=engine, expire_on_commit=False))
 Base.query = db_session.query_property()  # Used by graphql to execute queries
 ```
 
-In the `database` sub folder create two files named `model_people.py` and `model_planet.py` which will contain the **data model** information required by SQLAlchemy to create the tables and relationships.
+In the `database` sub folder create two files named `model_people.py` and `model_planet.py` which will contain the **data model** configuration required by SQLAlchemy to create the tables and relationships.
 
 ### model_people.py
 ```python
@@ -120,6 +120,7 @@ class ModelPeople(Base):
 ### model_planet.py
 ```python
 from .base import Base
+from .model_people import ModelPeople
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
 
@@ -131,20 +132,22 @@ class ModelPlanet(Base):
 
     id = Column('id', Integer, primary_key=True)
     name = Column('name', String)
-    rotation_period = Column('rotation_period', Integer)
-    orbital_period = Column('orbital_period', Integer)
-    diameter = Column('diameter', Integer)
+    rotation_period = Column('rotation_period', String)
+    orbital_period = Column('orbital_period', String)
+    diameter = Column('diameter', String)
     climate = Column('climate', String)
     gravity = Column('gravity', String)
     terrain = Column('terrain', String)
-    surface_water = Column('surface_water', Integer)
-    population = Column('population', Integer)
+    surface_water = Column('surface_water', String)
+    population = Column('population', String)
     created = Column('created', String)
     edited = Column('edited', String)
     url = Column('url', String)
 
-    people_list = relationship('ModelPeople', backref='ModelPlanet')
+    peopleList = relationship(ModelPeople, backref='planet')
 ```
+
+Note the import of the child class `ModelPeople` is required in the file `model_planet` in order to properly create relationships between `ModelPeople` and `ModelPlanet` classes.
 
 The next file `setup.py` will be used to create the database file `database.db` and load data into it. Data is available in the project repository in the shape of JSON files:
 * [people.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/people.json)
