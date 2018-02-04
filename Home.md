@@ -12,7 +12,11 @@
   * [schema.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schemapy)
 * [Create Flask application](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-flask-application)
   * [api.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#apipy)
-  * [Queries](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#queries)
+  * [Queries examples](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#queries-examples)
+* [Add GraphQL mutations](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#add-graphql-mutations)
+  * [schema_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_peoplepy)
+  * [schema_planet.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_planetpy)
+  * [schema.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schemapy)
 
 # Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
@@ -380,3 +384,11 @@ query {
   }
 }
 ```
+
+# Add GraphQL mutations
+
+### schema_people.py
+
+### schema_planet.py
+
+### schema.py
