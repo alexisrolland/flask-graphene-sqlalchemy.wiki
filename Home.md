@@ -303,7 +303,7 @@ python3 api.py
 ### Queries examples
 Open your browser and navigate to your API iGraphQL interface: `http://127.0.0.1:5000/graphql`
 
-![iGraphQL](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/igraphql.png)
+![GraphiQL](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/graphiql.png)
 
 **Get list of people**: This query returns a list of **people** and their **planet**.
 ```
