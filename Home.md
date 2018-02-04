@@ -648,7 +648,7 @@ mutation {
 }
 ```
 
-**Update a planet**: This mutation update a planet in the **planet** table and returns its corresponding data.
+**Update a planet**: This mutation updates a planet in the **planet** table and returns its corresponding data.
 ```
 mutation {
   updatePlanet (input:{
@@ -672,3 +672,7 @@ mutation {
   }
 }
 ```
+
+This is it! Thanks for reading so far, I hope this tutorial has been useful to and don't hesitate to create issues if you have any feedback.
+
+Alexis
