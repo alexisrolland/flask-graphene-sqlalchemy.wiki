@@ -12,6 +12,7 @@
   * [schema.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schemapy)
 * [Create Flask application](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-flask-application)
   * [api.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#apipy)
+  * [Queries](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#queries)
 
 # Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
@@ -207,7 +208,7 @@ $ python3 setup.py
 ```
 
 # Create GraphQL queries
-The database has been created and contains our data. We can start to create the API. Change directory to the `example` folder and create two files named `schema_people.py` and `schema_planet.py`. These two files use the Graphene-SQLAlchemy package to map our `ModelPeople` and `ModelPlanet` classes to Graphene schema objects. This allows us to reuse SQLAlchemy classes definition instead of redefining Graphene schemas manually.
+The database has been created and contains our data. We can start to create the API. In the `example` folder create two files named `schema_people.py` and `schema_planet.py`. These two files use the Graphene-SQLAlchemy package to map our `ModelPeople` and `ModelPlanet` classes to Graphene schema objects. This allows us to reuse SQLAlchemy classes definition instead of redefining Graphene schemas manually.
 
 ### schema_people.py
 ```python
@@ -249,8 +250,8 @@ The file `schema.py` is used to declare the different objects on which the API c
 ```python
 from graphene_sqlalchemy import SQLAlchemyConnectionField
 import graphene
-import schema_people
 import schema_planet
+import schema_people
 
 
 class Query(graphene.ObjectType):
@@ -267,10 +268,40 @@ schema = graphene.Schema(query=Query)
 ```
 
 # Create Flask application
+In the `example` folder create a file `api.py` with the following code. This file is the main entry point of our application.
 
 ### api.py
+```python
+from database.base import db_session
+from flask import Flask
+from flask_graphql import GraphQLView
+from schema import schema
+
+app = Flask(__name__)
+app.add_url_rule('/graphql', view_func=GraphQLView.as_view('graphql', schema=schema, graphiql=True))
+
+
+@app.teardown_appcontext
+def shutdown_session(exception=None):
+    db_session.remove()
+
+
+if __name__ == '__main__':
+    app.run(threaded=True, debug=True)
+```
+
+Start your api by typing the following command in a terminal window.
+
+```shell
+python3 api.py
+```
+
+### Queries
+Open your browser and go to your API iGraphQL interface: `http://127.0.0.1:5000/graphql`
+See example of queries below.
 
 **Get list of people**
+This query returns a list of people and their **planet**.
 ```
 query {
   peopleList {
@@ -309,7 +340,8 @@ query {
 }
 ```
 
-**Get one person**
+**Get one planet**
+This query returns one planet and its **people**.
 ```
 query {
   people (id: "UGVvcGxlOjE=") {
