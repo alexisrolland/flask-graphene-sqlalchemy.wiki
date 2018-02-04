@@ -44,7 +44,7 @@ The database will contain some Planet and People data from Star Wars stored in 2
 - **Planet**: List of planets appearing in Star Wars movies
 - **People**: List of people appearing in Star Wars movies
 
-Note there is a **relationship** between planets and people as one planet is the homeworld of one or several persons in the people table. It is a **"one-to-many"** relationship (one planet, many people). The **planet_id** column in the people table will be used as a foreign key of the planet table.
+There is a **relationship** between planets and people as one planet is the homeworld of one or several persons. It is a **"one-to-many"** relationship (one planet, many people). The **planet_id** column in the people table will be used as a foreign key of the planet table.
 
 ![Data model](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/data_model.png)
 
