@@ -19,7 +19,7 @@ $ python3 -m venv /mypath/gql
 $ source /mypath/gql/bin/activate
 ```
 
-**Remark:** The last command above is used to activate your virtual environment. You can `deactivate` by typing deactivate in your terminal.
+**Remark:** The last command above is used to activate your virtual environment. You can deactivate it by typing `deactivate` in your terminal.
 
 Make sure your virtual environment is activated and install the following third party packages. I have specifically indicated the versions I used for this tutorial.
 
