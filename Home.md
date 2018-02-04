@@ -14,9 +14,9 @@
   * [api.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#apipy)
   * [Queries examples](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#queries-examples)
 * [Add GraphQL mutations](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#add-graphql-mutations)
-  * [schema_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_peoplepy)
-  * [schema_planet.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_planetpy)
-  * [schema.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schemapy)
+  * [schema_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_peoplepy-1)
+  * [schema_planet.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_planetpy-1)
+  * [schema.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schemapy-1)
 
 # Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
@@ -303,9 +303,7 @@ python3 api.py
 ### Queries examples
 Open your browser and navigate to your API iGraphQL interface: `http://127.0.0.1:5000/graphql`
 
-**Get list of people**
-
-This query returns a list of **people** and their **planet**.
+**Get list of people**: This query returns a list of **people** and their **planet**.
 ```
 query {
   peopleList {
@@ -344,9 +342,7 @@ query {
 }
 ```
 
-**Get one planet**
-
-This query returns one **planet** and its **people**.
+**Get one planet**: This query returns one **planet** and its **people**.
 ```
 query {
   planet (id: "UGxhbmV0OjE="){
