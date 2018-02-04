@@ -286,6 +286,20 @@ query {
         created
         edited
         url
+        planet {
+          id
+          name
+          rotationPeriod
+          diameter
+          climate
+          gravity
+          terrain
+          surfaceWater
+          population
+          created
+          edited
+          url
+        }
       }
     }
   }
@@ -309,6 +323,20 @@ query {
     created
     edited
     url
+    planet {
+      id
+      name
+      rotationPeriod
+      diameter
+      climate
+      gravity
+      terrain
+      surfaceWater
+      population
+      created
+      edited
+      url
+    }
   }
 }
 ```
