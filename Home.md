@@ -1,5 +1,4 @@
 # Flask Graphene SQLAlchemy Tutorial
-## Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using Python and more specifically the following packages:
 * [SQLAlchemy](https://www.sqlalchemy.org/)
 * [Graphene](http://graphene-python.org/)
