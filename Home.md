@@ -14,6 +14,7 @@
   * [api.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#apipy)
   * [Queries examples](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#queries-examples)
 * [Add GraphQL mutations](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#add-graphql-mutations)
+  * [utils.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#utilspy)
   * [schema_people.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_peoplepy-1)
   * [schema_planet.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schema_planetpy-1)
   * [schema.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#schemapy-1)
@@ -393,8 +394,9 @@ def input_to_dictionary(input):
     """Method to convert Graphene inputs into dictionary"""
     dictionary = {}
     for key in input:
-        if key == 'id':
-            input[key] = from_global_id(input[key])[1]  # Convert GraphQL global id to database id
+        # Convert GraphQL global id to database id
+        if key[-2:] == 'id':
+            input[key] = from_global_id(input[key])[1]
         dictionary[key] = input[key]
     return dictionary
 ```
@@ -403,9 +405,164 @@ Update the file `schema_people.py` as below to add the classes for the `createPe
 
 ### schema_people.py
 ```python
+from graphene_sqlalchemy import SQLAlchemyObjectType
+from database.base import db_session
+from database.model_people import ModelPeople
+from datetime import datetime
+import graphene
+import utils
 
+
+class People(SQLAlchemyObjectType):
+    """People."""
+
+    class Meta:
+        model = ModelPeople
+        interfaces = (graphene.relay.Node,)
+
+
+class CreatePersonInput(graphene.InputObjectType):
+    """Arguments to create a person."""
+    name = graphene.String(required=True)
+    height = graphene.String(default_value="unknown")
+    mass = graphene.String(default_value="unknown")
+    hair_color = graphene.String(default_value="unknown")
+    skin_color = graphene.String(default_value="unknown")
+    eye_color = graphene.String(default_value="unknown")
+    birth_year = graphene.String(default_value="unknown")
+    gender = graphene.String(default_value="unknown")
+    planet_id = graphene.ID(default_value="unknown")
+    url = graphene.String(default_value="unknown")
+
+
+class CreatePerson(graphene.Mutation):
+    """Create a person."""
+    person = graphene.Field(lambda: People)
+
+    class Arguments:
+        input = CreatePersonInput(required=True)
+
+    def mutate(self, info, input):
+        """Create a person."""
+        data = utils.input_to_dictionary(input)
+        data['created'] = datetime.utcnow()
+        data['edited'] = datetime.utcnow()
+
+        person = ModelPeople(**data)
+        db_session.add(person)
+        db_session.commit()
+
+        return CreatePerson(person=person)
+
+
+class UpdatePersonInput(graphene.InputObjectType):
+    """Arguments to update a person."""
+    id = graphene.ID(required=True)
+    name = graphene.String()
+    height = graphene.String()
+    mass = graphene.String()
+    hair_color = graphene.String()
+    skin_color = graphene.String()
+    eye_color = graphene.String()
+    birth_year = graphene.String()
+    gender = graphene.String()
+    planet_id = graphene.ID()
+    url = graphene.String()
+
+
+class UpdatePerson(graphene.Mutation):
+    """Update a person."""
+    person = graphene.Field(lambda: People)
+
+    class Arguments:
+        input = UpdatePersonInput(required=True)
+
+    def mutate(self, info, input):
+        """Update a person."""
+        data = utils.input_to_dictionary(input)
+        data['edited'] = datetime.utcnow()
+
+        person = db_session.query(ModelPeople).filter_by(id=data['id'])
+        person.update(data)
+        db_session.commit()
+        person = db_session.query(ModelPeople).filter_by(id=data['id']).first()
+
+        return UpdatePerson(person=person)
 ```
 
 ### schema_planet.py
+```python
+
+```
+
+Update the file schema.py to add the mutation class.
 
 ### schema.py
+```python
+from graphene_sqlalchemy import SQLAlchemyConnectionField
+import graphene
+import schema_planet
+import schema_people
+
+
+class Query(graphene.ObjectType):
+    """Query objects for GraphQL API."""
+
+    node = graphene.relay.Node.Field()
+    people = graphene.relay.Node.Field(schema_people.People)
+    peopleList = SQLAlchemyConnectionField(schema_people.People)
+    planet = graphene.relay.Node.Field(schema_planet.Planet)
+    planetList = SQLAlchemyConnectionField(schema_planet.Planet)
+
+
+class Mutation(graphene.ObjectType):
+    createPerson = schema_people.CreatePerson.Field()
+    updatePerson = schema_people.UpdatePerson.Field()
+    createPlanet = schema_planet.CreatePlanet.Field()
+    updatePlanet = schema_planet.UpdatePlanet.Field()
+
+
+schema = graphene.Schema(query=Query, mutation=Mutation)
+```
+
+### Mutations examples
+
+**Create a person**: This mutation creates a new person in the **people** table and returns its corresponding data.
+```
+mutation {
+  createPerson (input: {
+    name: "Alexis ROLLAND"
+    height: "189"
+    mass: "73"
+    hairColor: "brown"
+    skinColor: "white"
+    eyeColor: "green"
+    birthYear: "1984"
+    gender: "male"
+    planetId: "UGxhbmV0Ojk="
+  }) {
+    person {
+      id
+      name
+      height
+      mass
+      hairColor
+      skinColor
+      eyeColor
+      birthYear
+      gender
+      planet {
+        id
+        name
+      }
+      created
+      edited
+      url
+    }
+  }
+}
+```
+
+**Update a planet**: This mutation update a planet in the **planet** table and returns its corresponding data.
+```
+```
