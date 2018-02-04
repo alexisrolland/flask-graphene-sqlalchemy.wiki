@@ -63,7 +63,7 @@ The database will contain some Planet and People data from Star Wars stored in 2
 - **Planet**: List of planets appearing in Star Wars movies
 - **People**: List of people appearing in Star Wars movies
 
-Note there is a **relationship** between planets and people as one planet is the homeworld of one or several persons in the people table. It is a **"one-to-many"** relationship (one planet, many people). The **homeworld** column in the people table will be used as a foreign key of the planet table and as such it will contain the planet **id**.
+Note there is a **relationship** between planets and people as one planet is the homeworld of one or several persons in the people table. It is a **"one-to-many"** relationship (one planet, many people). The **planet_id** column in the people table will be used as a foreign key of the planet table.
 
 ![Data model](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/data_model.png)
 
@@ -116,7 +116,7 @@ class ModelPeople(Base):
     eye_color = Column('eye_color', String)
     birth_year = Column('birth_year', String)
     gender = Column('gender', String)
-    homeworld = Column('homeworld', Integer, ForeignKey('planet.id'))
+    planet_id = Column('planet_id', Integer, ForeignKey('planet.id'))
     created = Column('created', String)
     edited = Column('edited', String)
     url = Column('url', String)
@@ -152,7 +152,7 @@ class ModelPlanet(Base):
     peopleList = relationship(ModelPeople, backref='planet')
 ```
 
-Note the import of the child class `ModelPeople` is required in the file `model_planet` in order to properly create relationships between `ModelPeople` and `ModelPlanet` classes.
+**Remark:** The import of the child class `ModelPeople` is required in the file `model_planet` in order to properly create the relationship between `ModelPeople` and `ModelPlanet`. This is in particular necessary for Graphene to be able to retrieve people when querying on planets and vice versa.
 
 The next file `setup.py` will be used to create the database file `database.db` and load data into it. Data is available in the project repository in the shape of JSON files:
 * [people.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/people.json)
@@ -320,7 +320,6 @@ query {
         eyeColor
         birthYear
         gender
-        homeworld
         created
         edited
         url
@@ -372,7 +371,6 @@ query {
           eyeColor
           birthYear
           gender
-          homeworld
           created
           edited
           url
@@ -384,8 +382,29 @@ query {
 ```
 
 # Add GraphQL mutations
+In the `example` folder create a file `utils.py` which will contain utility methods used by Graphene mutations. It includes in particular a method to convert Graphene inputs sent in the http request to a dictionary object. This is necessary for SQLAlchemy to to be able to use the inputs to insert or update database records. This method also converts GraphQL global Ids into their corresponding database Ids so that SQLAlchemy can use them to query the database.
+
+### utils.py
+```python
+from graphql_relay.node.node import from_global_id
+
+
+def input_to_dictionary(input):
+    """Method to convert Graphene inputs into dictionary"""
+    dictionary = {}
+    for key in input:
+        if key == 'id':
+            input[key] = from_global_id(input[key])[1]  # Convert GraphQL global id to database id
+        dictionary[key] = input[key]
+    return dictionary
+```
+
+Update the file `schema_people.py` as below to add the classes for the `createPerson` and `updatePerson` mutations.
 
 ### schema_people.py
+```python
+
+```
 
 ### schema_planet.py
 
