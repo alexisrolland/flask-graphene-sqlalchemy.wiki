@@ -1,4 +1,4 @@
-* [Introduction](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#introduction)
+* [Introduction](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#flask-graphene-sqlalchemy-tutorial)
 * [Project set-up](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#project-set-up)
 * [Create database](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#create-database)
   * [base.py](https://github.com/alexisrolland/flask-graphene-sqlalchemy/wiki#basepy)
