@@ -140,8 +140,8 @@ The next file `setup.py` will create the database `database.db` and load data in
 * [planet.json](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/example/database/data/planet.json)
 
 In the `database` folder create another `data` sub folder and place the JSON files in it. Your path should be something like:
-* example/database/data/people.json
-* example/database/data/planet.json
+* `example/database/data/people.json`
+* `example/database/data/planet.json`
 
 Copy the following code and create the `setup.py` file in the `example` folder.
 
