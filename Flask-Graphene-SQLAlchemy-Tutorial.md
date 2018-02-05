@@ -75,7 +75,7 @@ db_session = scoped_session(sessionmaker(bind=engine, expire_on_commit=False))
 Base.query = db_session.query_property()  # Used by graphql to execute queries
 ```
 
-In the `database` sub folder create two files named `model_people.py` and `model_planet.py` which will contain the **data model** configuration required by SQLAlchemy to create the tables and relationships.
+In the `database` sub folder create two files named `model_people.py` and `model_planet.py` which will contain the **data model** configuration required by SQLAlchemy to create the tables and their relationship.
 
 ### model_people.py
 ```python
