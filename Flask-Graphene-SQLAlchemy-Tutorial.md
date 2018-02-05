@@ -53,7 +53,7 @@ In the `database` sub folder create a file named `base.py`. This file will be us
 * Create the [Base class](http://docs.sqlalchemy.org/en/latest/orm/extensions/declarative/api.html) used to produce database tables and map them to their respective SQLAlchemy class.
 * Manage the database [sessions](http://docs.sqlalchemy.org/en/latest/orm/session.html) in order to execute queries against the database.
 
-### base.py
+## base.py
 ```python
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
@@ -77,7 +77,7 @@ Base.query = db_session.query_property()  # Used by graphql to execute queries
 
 In the `database` sub folder create two files named `model_people.py` and `model_planet.py` which will contain the **data model** configuration required by SQLAlchemy to create the tables and their relationship.
 
-### model_people.py
+## model_people.py
 ```python
 from .base import Base
 from sqlalchemy import Column, ForeignKey, Integer, String
@@ -103,7 +103,7 @@ class ModelPeople(Base):
     url = Column('url', String)
 ```
 
-### model_planet.py
+## model_planet.py
 ```python
 from .base import Base
 from .model_people import ModelPeople
@@ -145,7 +145,7 @@ In the `database` folder create another `data` sub folder and place the JSON fil
 
 Copy the following code and create the `setup.py` file in the `example` folder.
 
-### setup.py
+## setup.py
 ```python
 from ast import literal_eval
 from database.model_people import ModelPeople
@@ -197,7 +197,7 @@ $ python3 setup.py
 # Create GraphQL queries
 The database has been created and contains our data. We can start to create the API. In the `example` folder create two files named `schema_people.py` and `schema_planet.py`. These two files use the Graphene-SQLAlchemy package to map our `ModelPeople` and `ModelPlanet` classes to Graphene schema objects. This allows us to reuse SQLAlchemy classes definition instead of redefining Graphene schemas manually.
 
-### schema_people.py
+## schema_people.py
 ```python
 from graphene_sqlalchemy import SQLAlchemyObjectType
 from database.model_people import ModelPeople
@@ -212,7 +212,7 @@ class People(SQLAlchemyObjectType):
         interfaces = (graphene.relay.Node,)
 ```
 
-### schema_planet.py
+## schema_planet.py
 ```python
 from graphene_sqlalchemy import SQLAlchemyObjectType
 from database.model_planet import ModelPlanet
@@ -233,7 +233,7 @@ In the `example` folder create a file named `schema.py`. It is used to declare t
 * `planet`: to perform a query that returns a single planet
 * `planetList`: to perform a query that returns a list of planets
 
-### schema.py
+## schema.py
 ```python
 from graphene_sqlalchemy import SQLAlchemyConnectionField
 import graphene
@@ -257,7 +257,7 @@ schema = graphene.Schema(query=Query)
 # Create Flask application
 In the `example` folder create a file `api.py` with the following code. This file is the main entry point of our application. It creates the Flask application, specifies the URL of our API and terminates the database sessions after each http requests.
 
-### api.py
+## api.py
 ```python
 from database.base import db_session
 from flask import Flask
@@ -285,7 +285,7 @@ Start your api by typing the following command in a terminal window.
 python3 api.py
 ```
 
-### Queries examples
+## Queries examples
 Open your browser and navigate to your API GraphiQL interface: `http://127.0.0.1:5000/graphql`
 
 ![GraphiQL](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/graphiql.png)
@@ -369,7 +369,7 @@ query {
 # Add GraphQL mutations
 In the `example` folder create a file `utils.py` which will contain utility methods used by Graphene mutations. It includes in particular a method to convert Graphene inputs sent in the http request to a dictionary object. This is necessary for SQLAlchemy to to be able to use the inputs to insert or update database records. This method also converts GraphQL global Ids into their corresponding database Ids so that SQLAlchemy can use them to query the database.
 
-### utils.py
+## utils.py
 ```python
 from graphql_relay.node.node import from_global_id
 
@@ -387,7 +387,7 @@ def input_to_dictionary(input):
 
 Update the file `schema_people.py` as below to add classes for the `createPerson` and `updatePerson` mutations.
 
-### schema_people.py
+## schema_people.py
 ```python
 from graphene_sqlalchemy import SQLAlchemyObjectType
 from database.base import db_session
@@ -476,7 +476,7 @@ class UpdatePerson(graphene.Mutation):
 
 Update the file `schema_planet.py` as below to add classes for the `createPlanet` and `updatePlanet` mutations.
 
-### schema_planet.py
+## schema_planet.py
 ```python
 from datetime import datetime
 from graphene_sqlalchemy import SQLAlchemyObjectType
@@ -565,7 +565,7 @@ class UpdatePlanet(graphene.Mutation):
 
 Update the file schema.py to add the mutation class.
 
-### schema.py
+## schema.py
 ```python
 from graphene_sqlalchemy import SQLAlchemyConnectionField
 import graphene
@@ -593,7 +593,7 @@ class Mutation(graphene.ObjectType):
 schema = graphene.Schema(query=Query, mutation=Mutation)
 ```
 
-### Mutations examples
+## Mutations examples
 
 **Create a person**: This mutation creates a new person in the **people** table and returns its corresponding data.
 ```
