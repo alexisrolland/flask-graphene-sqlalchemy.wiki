@@ -389,16 +389,16 @@ Update the file `schema_people.py` as below to add classes for the `createPerson
 
 ## schema_people.py
 ```python
+from datetime import datetime
 from graphene_sqlalchemy import SQLAlchemyObjectType
 from database.base import db_session
 from database.model_people import ModelPeople
-from datetime import datetime
 import graphene
 import utils
 
 
 class People(SQLAlchemyObjectType):
-    """People."""
+    """People node."""
 
     class Meta:
         model = ModelPeople
@@ -407,27 +407,27 @@ class People(SQLAlchemyObjectType):
 
 class CreatePersonInput(graphene.InputObjectType):
     """Arguments to create a person."""
-    name = graphene.String(required=True)
-    height = graphene.String(default_value="unknown")
-    mass = graphene.String(default_value="unknown")
-    hair_color = graphene.String(default_value="unknown")
-    skin_color = graphene.String(default_value="unknown")
-    eye_color = graphene.String(default_value="unknown")
-    birth_year = graphene.String(default_value="unknown")
-    gender = graphene.String(default_value="unknown")
-    planet_id = graphene.ID(default_value="unknown")
-    url = graphene.String(default_value="unknown")
+
+    name = graphene.String(required=True, description="Name of the person to be created.")
+    height = graphene.String(default_value="unknown", description="Height of the person to be created.")
+    mass = graphene.String(default_value="unknown", description="Mass of the person to be created.")
+    hair_color = graphene.String(default_value="unknown", description="Hair color of the person to be created.")
+    skin_color = graphene.String(default_value="unknown", description="Skin color of the person to be created.")
+    eye_color = graphene.String(default_value="unknown", description="Eye color of the person to be created.")
+    birth_year = graphene.String(default_value="unknown", description="Birth year of the person to be created.")
+    gender = graphene.String(default_value="unknown", description="Gender of the person to be created.")
+    planet_id = graphene.ID(default_value="unknown", description="Global Id of the planet from which the person to be created comes from.")
+    url = graphene.String(default_value="unknown", description="URL of the person in the Star Wars API.")
 
 
 class CreatePerson(graphene.Mutation):
-    """Create a person."""
-    person = graphene.Field(lambda: People)
+    """Mutation to create a person."""
+    person = graphene.Field(lambda: People, description="Person created by this mutation.")
 
     class Arguments:
         input = CreatePersonInput(required=True)
 
     def mutate(self, info, input):
-        """Create a person."""
         data = utils.input_to_dictionary(input)
         data['created'] = datetime.utcnow()
         data['edited'] = datetime.utcnow()
@@ -441,28 +441,27 @@ class CreatePerson(graphene.Mutation):
 
 class UpdatePersonInput(graphene.InputObjectType):
     """Arguments to update a person."""
-    id = graphene.ID(required=True)
-    name = graphene.String()
-    height = graphene.String()
-    mass = graphene.String()
-    hair_color = graphene.String()
-    skin_color = graphene.String()
-    eye_color = graphene.String()
-    birth_year = graphene.String()
-    gender = graphene.String()
-    planet_id = graphene.ID()
-    url = graphene.String()
+    id = graphene.ID(required=True, description="Global Id of the person to be updated.")
+    name = graphene.String(description="New value for the name of the person to be updated.")
+    height = graphene.String(description="New value for the height of the person to be updated.")
+    mass = graphene.String(description="New value for the mass of the person to be updated.")
+    hair_color = graphene.String(description="New value for the hair color of the person to be updated.")
+    skin_color = graphene.String(description="New value for the skin color of the person to be updated.")
+    eye_color = graphene.String(description="New value for the eye color of the person to be updated.")
+    birth_year = graphene.String(description="New value for the birth year of the person to be updated.")
+    gender = graphene.String(description="New value for the gender of the person to be updated.")
+    planet_id = graphene.ID(description="New global Id of the planet from which the person to be updated comes from.")
+    url = graphene.String(description="New value for the Star Wars API URL of the person to be updated.")
 
 
 class UpdatePerson(graphene.Mutation):
     """Update a person."""
-    person = graphene.Field(lambda: People)
+    person = graphene.Field(lambda: People, description="Person updated by this mutation.")
 
     class Arguments:
         input = UpdatePersonInput(required=True)
 
     def mutate(self, info, input):
-        """Update a person."""
         data = utils.input_to_dictionary(input)
         data['edited'] = datetime.utcnow()
 
@@ -487,7 +486,7 @@ import utils
 
 
 class Planet(SQLAlchemyObjectType):
-    """Planet."""
+    """Planet node."""
 
     class Meta:
         model = ModelPlanet
@@ -496,27 +495,26 @@ class Planet(SQLAlchemyObjectType):
 
 class CreatePlanetInput(graphene.InputObjectType):
     """Arguments to create a planet."""
-    name = graphene.String(required=True)
-    rotation_period = graphene.String(default_value="unknown")
-    orbital_period = graphene.String(default_value="unknown")
-    diameter = graphene.String(default_value="unknown")
-    climate = graphene.String(default_value="unknown")
-    gravity = graphene.String(default_value="unknown")
-    terrain = graphene.String(default_value="unknown")
-    surface_water = graphene.String(default_value="unknown")
-    population = graphene.String(default_value="unknown")
-    url = graphene.String(default_value="unknown")
+    name = graphene.String(required=True, description="Name of the planet to be created.")
+    rotation_period = graphene.String(default_value="unknown", description="Rotation period of the planet to be created.")
+    orbital_period = graphene.String(default_value="unknown", description="Orbital period of the planet to be created.")
+    diameter = graphene.String(default_value="unknown", description="Diameter of the planet to be created.")
+    climate = graphene.String(default_value="unknown", description="Climate period of the planet to be created.")
+    gravity = graphene.String(default_value="unknown", description="Gravity of the planet to be created.")
+    terrain = graphene.String(default_value="unknown", description="Terrain of the planet to be created.")
+    surface_water = graphene.String(default_value="unknown", description="Surface water of the planet to be created.")
+    population = graphene.String(default_value="unknown", description="Population of the planet to be created.")
+    url = graphene.String(default_value="unknown", description="URL of the planet in the Star Wars API.")
 
 
 class CreatePlanet(graphene.Mutation):
     """Create a planet."""
-    planet = graphene.Field(lambda: Planet)
+    planet = graphene.Field(lambda: Planet, description="Planet created by this mutation.")
 
     class Arguments:
         input = CreatePlanetInput(required=True)
 
     def mutate(self, info, input):
-        """Create a planet."""
         data = utils.input_to_dictionary(input)
         data['created'] = datetime.utcnow()
         data['edited'] = datetime.utcnow()
@@ -530,28 +528,27 @@ class CreatePlanet(graphene.Mutation):
 
 class UpdatePlanetInput(graphene.InputObjectType):
     """Arguments to update a planet."""
-    id = graphene.ID(required=True)
-    name = graphene.String()
-    rotation_period = graphene.String()
-    orbital_period = graphene.String()
-    diameter = graphene.String()
-    climate = graphene.String()
-    gravity = graphene.String()
-    terrain = graphene.String()
-    surface_water = graphene.String()
-    population = graphene.String()
-    url = graphene.String()
+    id = graphene.ID(required=True, description="Global Id of the planet to be updated.")
+    name = graphene.String(description="New value for the name of the planet to be updated.")
+    rotation_period = graphene.String(description="New value for the rotation period of the planet to be updated.")
+    orbital_period = graphene.String(description="New value for the orbital period of the planet to be updated.")
+    diameter = graphene.String(description="New value for the diameter of the planet to be updated.")
+    climate = graphene.String(description="New value for the climate of the planet to be updated.")
+    gravity = graphene.String(description="New value for the gravity of the planet to be updated.")
+    terrain = graphene.String(description="New value for the terrain of the planet to be updated.")
+    surface_water = graphene.String(description="New value for the surface water of the planet to be updated.")
+    population = graphene.String(description="New value for the population of the planet to be updated.")
+    url = graphene.String(description="New value for the Star Wars API URL of the planet to be updated.")
 
 
 class UpdatePlanet(graphene.Mutation):
     """Update a planet."""
-    planet = graphene.Field(lambda: Planet)
+    planet = graphene.Field(lambda: Planet, description="Planet updated by this mutation.")
 
     class Arguments:
         input = UpdatePlanetInput(required=True)
 
     def mutate(self, info, input):
-        """Update a planet."""
         data = utils.input_to_dictionary(input)
         data['edited'] = datetime.utcnow()
 
