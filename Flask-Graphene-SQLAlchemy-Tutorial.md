@@ -5,6 +5,23 @@ The objective of this tutorial is to describe step by step how to create a Graph
 
 The API will expose data coming from an SQLite database stored locally on your machine. The end result will follow the files architecture described in the schema below. This files architecture has been reworked compared to previous tutorials I have followed on the topic with the intention to make it more scalable. It also contains complete examples of GraphQL mutations which I was not able to find in existing tutorials:
 
+```
+example/
+├── api.py
+├── schema.py
+├── schema_people.py
+├── schema_planet.py
+├── setup.py
+├── utils.py
+└── database/
+    ├── base.py
+    ├── model_people.py
+    ├── model_planet.py
+    └── data/
+        ├── people.json
+        └── planet.json
+```
+
 ![Architecture](https://github.com/alexisrolland/flask-graphene-sqlalchemy/blob/master/doc/architecture.png)
 
 * The `example` folder contains the files used by Flask to start the API and the **schema** files used by Graphene to define GraphQL queries and mutations. It also contains the `database` sub folder.
