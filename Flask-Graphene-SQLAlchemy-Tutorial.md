@@ -423,19 +423,22 @@ class People(SQLAlchemyObjectType):
         interfaces = (graphene.relay.Node,)
 
 
-class CreatePersonInput(graphene.InputObjectType):
-    """Arguments to create a person."""
-
-    name = graphene.String(required=True, description="Name of the person to be created.")
-    height = graphene.String(default_value="unknown", description="Height of the person to be created.")
-    mass = graphene.String(default_value="unknown", description="Mass of the person to be created.")
-    hair_color = graphene.String(default_value="unknown", description="Hair color of the person to be created.")
-    skin_color = graphene.String(default_value="unknown", description="Skin color of the person to be created.")
-    eye_color = graphene.String(default_value="unknown", description="Eye color of the person to be created.")
-    birth_year = graphene.String(default_value="unknown", description="Birth year of the person to be created.")
-    gender = graphene.String(default_value="unknown", description="Gender of the person to be created.")
-    planet_id = graphene.ID(default_value="unknown", description="Global Id of the planet from which the person to be created comes from.")
+# Create a generic class to define people attributes for both create and update mutations
+class PeopleAttribute:
+    name = graphene.String(required=True, description="Name of the person.")
+    height = graphene.String(default_value="unknown", description="Height of the person.")
+    mass = graphene.String(default_value="unknown", description="Mass of the person.")
+    hair_color = graphene.String(default_value="unknown", description="Hair color of the person.")
+    skin_color = graphene.String(default_value="unknown", description="Skin color of the person.")
+    eye_color = graphene.String(default_value="unknown", description="Eye color of the person.")
+    birth_year = graphene.String(default_value="unknown", description="Birth year of the person.")
+    gender = graphene.String(default_value="unknown", description="Gender of the person.")
+    planet_id = graphene.ID(default_value="unknown", description="Global Id of the planet from which the person comes from.")
     url = graphene.String(default_value="unknown", description="URL of the person in the Star Wars API.")
+
+
+class CreatePersonInput(graphene.InputObjectType, PeopleAttribute):
+    """Arguments to create a person."""
 
 
 class CreatePerson(graphene.Mutation):
@@ -457,19 +460,9 @@ class CreatePerson(graphene.Mutation):
         return CreatePerson(person=person)
 
 
-class UpdatePersonInput(graphene.InputObjectType):
+class UpdatePersonInput(graphene.InputObjectType, PeopleAttribute):
     """Arguments to update a person."""
-    id = graphene.ID(required=True, description="Global Id of the person to be updated.")
-    name = graphene.String(description="New value for the name of the person to be updated.")
-    height = graphene.String(description="New value for the height of the person to be updated.")
-    mass = graphene.String(description="New value for the mass of the person to be updated.")
-    hair_color = graphene.String(description="New value for the hair color of the person to be updated.")
-    skin_color = graphene.String(description="New value for the skin color of the person to be updated.")
-    eye_color = graphene.String(description="New value for the eye color of the person to be updated.")
-    birth_year = graphene.String(description="New value for the birth year of the person to be updated.")
-    gender = graphene.String(description="New value for the gender of the person to be updated.")
-    planet_id = graphene.ID(description="New global Id of the planet from which the person to be updated comes from.")
-    url = graphene.String(description="New value for the Star Wars API URL of the person to be updated.")
+    id = graphene.ID(required=True, description="Global Id of the person.")
 
 
 class UpdatePerson(graphene.Mutation):
@@ -511,18 +504,22 @@ class Planet(SQLAlchemyObjectType):
         interfaces = (graphene.relay.Node,)
 
 
-class CreatePlanetInput(graphene.InputObjectType):
-    """Arguments to create a planet."""
-    name = graphene.String(required=True, description="Name of the planet to be created.")
-    rotation_period = graphene.String(default_value="unknown", description="Rotation period of the planet to be created.")
-    orbital_period = graphene.String(default_value="unknown", description="Orbital period of the planet to be created.")
-    diameter = graphene.String(default_value="unknown", description="Diameter of the planet to be created.")
-    climate = graphene.String(default_value="unknown", description="Climate period of the planet to be created.")
-    gravity = graphene.String(default_value="unknown", description="Gravity of the planet to be created.")
-    terrain = graphene.String(default_value="unknown", description="Terrain of the planet to be created.")
-    surface_water = graphene.String(default_value="unknown", description="Surface water of the planet to be created.")
-    population = graphene.String(default_value="unknown", description="Population of the planet to be created.")
+# Create a generic class to define planet attributes for both create and update mutations
+class PlanetAttribute:
+    name = graphene.String(required=True, description="Name of the planet.")
+    rotation_period = graphene.String(default_value="unknown", description="Rotation period of the planet.")
+    orbital_period = graphene.String(default_value="unknown", description="Orbital period of the planet.")
+    diameter = graphene.String(default_value="unknown", description="Diameter of the planet.")
+    climate = graphene.String(default_value="unknown", description="Climate period of the planet.")
+    gravity = graphene.String(default_value="unknown", description="Gravity of the planet.")
+    terrain = graphene.String(default_value="unknown", description="Terrain of the planet.")
+    surface_water = graphene.String(default_value="unknown", description="Surface water of the planet.")
+    population = graphene.String(default_value="unknown", description="Population of the planet.")
     url = graphene.String(default_value="unknown", description="URL of the planet in the Star Wars API.")
+
+
+class CreatePlanetInput(graphene.InputObjectType, PlanetAttribute):
+    """Arguments to create a planet."""
 
 
 class CreatePlanet(graphene.Mutation):
@@ -544,19 +541,9 @@ class CreatePlanet(graphene.Mutation):
         return CreatePlanet(planet=planet)
 
 
-class UpdatePlanetInput(graphene.InputObjectType):
+class UpdatePlanetInput(graphene.InputObjectType, PlanetAttribute):
     """Arguments to update a planet."""
-    id = graphene.ID(required=True, description="Global Id of the planet to be updated.")
-    name = graphene.String(description="New value for the name of the planet to be updated.")
-    rotation_period = graphene.String(description="New value for the rotation period of the planet to be updated.")
-    orbital_period = graphene.String(description="New value for the orbital period of the planet to be updated.")
-    diameter = graphene.String(description="New value for the diameter of the planet to be updated.")
-    climate = graphene.String(description="New value for the climate of the planet to be updated.")
-    gravity = graphene.String(description="New value for the gravity of the planet to be updated.")
-    terrain = graphene.String(description="New value for the terrain of the planet to be updated.")
-    surface_water = graphene.String(description="New value for the surface water of the planet to be updated.")
-    population = graphene.String(description="New value for the population of the planet to be updated.")
-    url = graphene.String(description="New value for the Star Wars API URL of the planet to be updated.")
+    id = graphene.ID(required=True, description="Global Id of the planet.")
 
 
 class UpdatePlanet(graphene.Mutation):
