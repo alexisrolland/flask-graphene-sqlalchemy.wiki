@@ -222,8 +222,22 @@ from database.model_people import ModelPeople
 import graphene
 
 
-class People(SQLAlchemyObjectType):
-    """People."""
+# Create a generic class to mutualize description of people attributes for both queries and mutations
+class PeopleAttribute:
+    name = graphene.String(required=True, description="Name of the person.")
+    height = graphene.String(default_value="unknown", description="Height of the person.")
+    mass = graphene.String(default_value="unknown", description="Mass of the person.")
+    hair_color = graphene.String(default_value="unknown", description="Hair color of the person.")
+    skin_color = graphene.String(default_value="unknown", description="Skin color of the person.")
+    eye_color = graphene.String(default_value="unknown", description="Eye color of the person.")
+    birth_year = graphene.String(default_value="unknown", description="Birth year of the person.")
+    gender = graphene.String(default_value="unknown", description="Gender of the person.")
+    planet_id = graphene.ID(default_value="unknown", description="Global Id of the planet from which the person comes from.")
+    url = graphene.String(default_value="unknown", description="URL of the person in the Star Wars API.")
+
+
+class People(SQLAlchemyObjectType, PeopleAttribute):
+    """People node."""
 
     class Meta:
         model = ModelPeople
@@ -232,13 +246,22 @@ class People(SQLAlchemyObjectType):
 
 ## schema_planet.py
 ```python
-from graphene_sqlalchemy import SQLAlchemyObjectType
-from database.model_planet import ModelPlanet
-import graphene
+# Create a generic class to mutualize description of planet attributes for both queries and mutations
+class PlanetAttribute:
+    name = graphene.String(required=True, description="Name of the planet.")
+    rotation_period = graphene.String(default_value="unknown", description="Rotation period of the planet.")
+    orbital_period = graphene.String(default_value="unknown", description="Orbital period of the planet.")
+    diameter = graphene.String(default_value="unknown", description="Diameter of the planet.")
+    climate = graphene.String(default_value="unknown", description="Climate period of the planet.")
+    gravity = graphene.String(default_value="unknown", description="Gravity of the planet.")
+    terrain = graphene.String(default_value="unknown", description="Terrain of the planet.")
+    surface_water = graphene.String(default_value="unknown", description="Surface water of the planet.")
+    population = graphene.String(default_value="unknown", description="Population of the planet.")
+    url = graphene.String(default_value="unknown", description="URL of the planet in the Star Wars API.")
 
 
-class Planet(SQLAlchemyObjectType):
-    """Planet."""
+class Planet(SQLAlchemyObjectType, PlanetAttribute):
+    """Planet node."""
 
     class Meta:
         model = ModelPlanet
@@ -415,15 +438,7 @@ import graphene
 import utils
 
 
-class People(SQLAlchemyObjectType):
-    """People node."""
-
-    class Meta:
-        model = ModelPeople
-        interfaces = (graphene.relay.Node,)
-
-
-# Create a generic class to define people attributes for both create and update mutations
+# Create a generic class to mutualize description of people attributes for both queries and mutations
 class PeopleAttribute:
     name = graphene.String(required=True, description="Name of the person.")
     height = graphene.String(default_value="unknown", description="Height of the person.")
@@ -437,8 +452,17 @@ class PeopleAttribute:
     url = graphene.String(default_value="unknown", description="URL of the person in the Star Wars API.")
 
 
+class People(SQLAlchemyObjectType, PeopleAttribute):
+    """People node."""
+
+    class Meta:
+        model = ModelPeople
+        interfaces = (graphene.relay.Node,)
+
+
 class CreatePersonInput(graphene.InputObjectType, PeopleAttribute):
     """Arguments to create a person."""
+    pass
 
 
 class CreatePerson(graphene.Mutation):
@@ -496,15 +520,7 @@ import graphene
 import utils
 
 
-class Planet(SQLAlchemyObjectType):
-    """Planet node."""
-
-    class Meta:
-        model = ModelPlanet
-        interfaces = (graphene.relay.Node,)
-
-
-# Create a generic class to define planet attributes for both create and update mutations
+# Create a generic class to mutualize description of planet attributes for both queries and mutations
 class PlanetAttribute:
     name = graphene.String(required=True, description="Name of the planet.")
     rotation_period = graphene.String(default_value="unknown", description="Rotation period of the planet.")
@@ -518,8 +534,17 @@ class PlanetAttribute:
     url = graphene.String(default_value="unknown", description="URL of the planet in the Star Wars API.")
 
 
+class Planet(SQLAlchemyObjectType, PlanetAttribute):
+    """Planet node."""
+
+    class Meta:
+        model = ModelPlanet
+        interfaces = (graphene.relay.Node,)
+
+
 class CreatePlanetInput(graphene.InputObjectType, PlanetAttribute):
     """Arguments to create a planet."""
+    pass
 
 
 class CreatePlanet(graphene.Mutation):
