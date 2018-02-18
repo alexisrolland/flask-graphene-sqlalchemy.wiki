@@ -28,7 +28,7 @@ example/
 * The `example` folder contains the files used by Flask to start the API and the **schema** files used by Graphene to define GraphQL queries and mutations. It also contains the `database` sub folder.
 * The `database` sub folder contains files used to create and interact with the SQLite database. It contains in particular one **model** file per database table which maps it to the corresponding SQLAlchemy class.
 
-# Project set-up
+# Project setup
 Open a terminal window to create your Python virtual environment. Keep the environment name short for convenience. I named it `gql` in the example below.
 
 ```shell
