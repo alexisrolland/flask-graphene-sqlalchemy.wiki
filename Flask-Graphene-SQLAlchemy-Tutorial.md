@@ -224,16 +224,16 @@ import graphene
 
 # Create a generic class to mutualize description of people attributes for both queries and mutations
 class PeopleAttribute:
-    name = graphene.String(required=True, description="Name of the person.")
-    height = graphene.String(default_value="unknown", description="Height of the person.")
-    mass = graphene.String(default_value="unknown", description="Mass of the person.")
-    hair_color = graphene.String(default_value="unknown", description="Hair color of the person.")
-    skin_color = graphene.String(default_value="unknown", description="Skin color of the person.")
-    eye_color = graphene.String(default_value="unknown", description="Eye color of the person.")
-    birth_year = graphene.String(default_value="unknown", description="Birth year of the person.")
-    gender = graphene.String(default_value="unknown", description="Gender of the person.")
-    planet_id = graphene.ID(default_value="unknown", description="Global Id of the planet from which the person comes from.")
-    url = graphene.String(default_value="unknown", description="URL of the person in the Star Wars API.")
+    name = graphene.String(description="Name of the person.")
+    height = graphene.String(description="Height of the person.")
+    mass = graphene.String(description="Mass of the person.")
+    hair_color = graphene.String(description="Hair color of the person.")
+    skin_color = graphene.String(description="Skin color of the person.")
+    eye_color = graphene.String(description="Eye color of the person.")
+    birth_year = graphene.String(description="Birth year of the person.")
+    gender = graphene.String(description="Gender of the person.")
+    planet_id = graphene.ID(description="Global Id of the planet from which the person comes from.")
+    url = graphene.String(description="URL of the person in the Star Wars API.")
 
 
 class People(SQLAlchemyObjectType, PeopleAttribute):
@@ -248,16 +248,16 @@ class People(SQLAlchemyObjectType, PeopleAttribute):
 ```python
 # Create a generic class to mutualize description of planet attributes for both queries and mutations
 class PlanetAttribute:
-    name = graphene.String(required=True, description="Name of the planet.")
-    rotation_period = graphene.String(default_value="unknown", description="Rotation period of the planet.")
-    orbital_period = graphene.String(default_value="unknown", description="Orbital period of the planet.")
-    diameter = graphene.String(default_value="unknown", description="Diameter of the planet.")
-    climate = graphene.String(default_value="unknown", description="Climate period of the planet.")
-    gravity = graphene.String(default_value="unknown", description="Gravity of the planet.")
-    terrain = graphene.String(default_value="unknown", description="Terrain of the planet.")
-    surface_water = graphene.String(default_value="unknown", description="Surface water of the planet.")
-    population = graphene.String(default_value="unknown", description="Population of the planet.")
-    url = graphene.String(default_value="unknown", description="URL of the planet in the Star Wars API.")
+    name = graphene.String(description="Name of the planet.")
+    rotation_period = graphene.String(description="Rotation period of the planet.")
+    orbital_period = graphene.String(description="Orbital period of the planet.")
+    diameter = graphene.String(description="Diameter of the planet.")
+    climate = graphene.String(description="Climate period of the planet.")
+    gravity = graphene.String(description="Gravity of the planet.")
+    terrain = graphene.String(description="Terrain of the planet.")
+    surface_water = graphene.String(description="Surface water of the planet.")
+    population = graphene.String(description="Population of the planet.")
+    url = graphene.String(description="URL of the planet in the Star Wars API.")
 
 
 class Planet(SQLAlchemyObjectType, PlanetAttribute):
