@@ -246,6 +246,11 @@ class People(SQLAlchemyObjectType, PeopleAttribute):
 
 ## schema_planet.py
 ```python
+from graphene_sqlalchemy import SQLAlchemyObjectType
+from database.model_planet import ModelPlanet
+import graphene
+
+
 # Create a generic class to mutualize description of planet attributes for both queries and mutations
 class PlanetAttribute:
     name = graphene.String(description="Name of the planet.")
@@ -260,7 +265,7 @@ class PlanetAttribute:
     url = graphene.String(description="URL of the planet in the Star Wars API.")
 
 
-class Planet(SQLAlchemyObjectType, PlanetAttribute):
+class Planet(SQLAlchemyObjectType):
     """Planet node."""
 
     class Meta:
