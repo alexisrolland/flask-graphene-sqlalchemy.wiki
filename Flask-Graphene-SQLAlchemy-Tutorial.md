@@ -265,7 +265,7 @@ class PlanetAttribute:
     url = graphene.String(description="URL of the planet in the Star Wars API.")
 
 
-class Planet(SQLAlchemyObjectType):
+class Planet(SQLAlchemyObjectType, PlanetAttribute):
     """Planet node."""
 
     class Meta:
